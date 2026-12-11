@@ -34,8 +34,8 @@
       linux-headers \
       pps-tools-dev \
       pkgconf-dev \
-      nettle-dev \
-      gnutls-dev \
+      nettle-static \
+      gnutls-static \
       upx \
       build-base;
 
@@ -45,6 +45,7 @@
 
   RUN set -ex; \
     cd ${BUILD_ROOT}; \
+    echo "${APP_VERSION}" > version.txt; \
     LDFLAGS="-static" PKG_CONFIG="pkg-config --static" \
       ./configure \
         --with-user=docker \
