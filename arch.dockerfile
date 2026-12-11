@@ -5,6 +5,7 @@
   ARG APP_UID=1000 \
       APP_GID=1000 \
       APP_GNUTLS_VERSION=0 \
+      APP_LIBTASN1_VERSION=0 \
       BUILD_ROOT="/chrony" \
       BUILD_BIN="/chrony/chronyd /chrony/chronyc"
 
@@ -18,7 +19,8 @@
 # GNUTLS
   FROM alpine AS gnu-tls
   COPY --from=util-bin / /
-  ARG APP_GNUTLS_VERSION
+  ARG APP_GNUTLS_VERSION \
+      APP_LIBTASN1_VERSION
 
   RUN set -ex; \
     apk add --no-cache \
@@ -77,7 +79,6 @@
     make install;
 
   RUN set -ex; \
-    APP_LIBTASN1_VERSION=$(curl -fsSL 'https://codeberg.org/api/v1/repos/libtasn1/libtasn1/tags?limit=50' | jq -r '[.[].name | select(test("^v[0-9]+\\.[0-9]+(\\.[0-9]+)?$"))] | sort_by(ltrimstr("v") | split(".") | map(tonumber)) | last | ltrimstr("v")'); \
     wget -q --show-progress --progress=bar:force https://ftp.gnu.org/gnu/libtasn1/libtasn1-${APP_LIBTASN1_VERSION}.tar.gz; \
     tar xzf libtasn1-${APP_LIBTASN1_VERSION}.tar.gz; \
     cd libtasn1-${APP_LIBTASN1_VERSION}; \
