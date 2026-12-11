@@ -9,7 +9,7 @@ x-lockdown: &lockdown
 
 services:
   server:
-    image: "11notes/chrony:4.8"
+    image: "11notes/chrony:4.9.0"
     <<: *lockdown
     environment:
       TZ: "Europe/Zurich"
